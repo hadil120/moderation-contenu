@@ -1,0 +1,26 @@
+{
+  "train": {
+    "rows_in": 8500,
+    "removed_duplicate_id": 0,
+    "removed_empty_text": 0,
+    "removed_bad_image": 0,
+    "rows_out": 8500,
+    "reject_rate": 0.0
+  },
+  "dev": {
+    "rows_in": 500,
+    "removed_duplicate_id": 0,
+    "removed_empty_text": 0,
+    "removed_bad_image": 0,
+    "rows_out": 500,
+    "reject_rate": 0.0
+  },
+  "test": {
+    "rows_in": 1000,
+    "removed_duplicate_id": 0,
+    "removed_empty_text": 0,
+    "removed_bad_image": 0,
+    "rows_out": 1000,
+    "reject_rate": 0.0
+  }
+}

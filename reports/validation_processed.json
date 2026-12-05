@@ -1,0 +1,237 @@
+{
+  "stage": "validation_processed",
+  "checks": [
+    {
+      "check": "schema_columns",
+      "split": "train",
+      "value": [],
+      "threshold": [],
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "min_rows",
+      "split": "train",
+      "value": 8500,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "duplicate_ids",
+      "split": "train",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "label_in_0_1",
+      "split": "train",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "text_max_chars",
+      "split": "train",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "image_min_side",
+      "split": "train",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "modality_flags_truthful",
+      "split": "train",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "modality_complete_rate",
+      "split": "train",
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "schema_columns",
+      "split": "dev",
+      "value": [],
+      "threshold": [],
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "min_rows",
+      "split": "dev",
+      "value": 500,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "duplicate_ids",
+      "split": "dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "label_in_0_1",
+      "split": "dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "text_max_chars",
+      "split": "dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "image_min_side",
+      "split": "dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "modality_flags_truthful",
+      "split": "dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "modality_complete_rate",
+      "split": "dev",
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "schema_columns",
+      "split": "test",
+      "value": [],
+      "threshold": [],
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "min_rows",
+      "split": "test",
+      "value": 1000,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "duplicate_ids",
+      "split": "test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "text_max_chars",
+      "split": "test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "image_min_side",
+      "split": "test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "modality_flags_truthful",
+      "split": "test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "modality_complete_rate",
+      "split": "test",
+      "value": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "leakage_shared_ids",
+      "split": "train/dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "leakage_shared_images",
+      "split": "train/dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "leakage_shared_ids",
+      "split": "train/test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "leakage_shared_images",
+      "split": "train/test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "leakage_shared_ids",
+      "split": "dev/test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "leakage_shared_images",
+      "split": "dev/test",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    }
+  ]
+}

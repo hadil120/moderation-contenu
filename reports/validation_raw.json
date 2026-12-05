@@ -1,0 +1,189 @@
+{
+  "stage": "validation_raw",
+  "checks": [
+    {
+      "check": "schema_columns",
+      "split": "train",
+      "value": [],
+      "threshold": [],
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "min_rows",
+      "split": "train",
+      "value": 8500,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "id_is_integer",
+      "split": "train",
+      "value": "int64",
+      "threshold": "int",
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "label_in_0_1",
+      "split": "train",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "missing_text_rate",
+      "split": "train",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "duplicate_id_rate",
+      "split": "train",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "text_outlier_rate",
+      "split": "train",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "missing_image_rate",
+      "split": "train",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "schema_columns",
+      "split": "dev",
+      "value": [],
+      "threshold": [],
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "min_rows",
+      "split": "dev",
+      "value": 500,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "id_is_integer",
+      "split": "dev",
+      "value": "int64",
+      "threshold": "int",
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "label_in_0_1",
+      "split": "dev",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "missing_text_rate",
+      "split": "dev",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "duplicate_id_rate",
+      "split": "dev",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "text_outlier_rate",
+      "split": "dev",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "missing_image_rate",
+      "split": "dev",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "schema_columns",
+      "split": "test",
+      "value": [],
+      "threshold": [],
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "min_rows",
+      "split": "test",
+      "value": 1000,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "id_is_integer",
+      "split": "test",
+      "value": "int64",
+      "threshold": "int",
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "missing_text_rate",
+      "split": "test",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "duplicate_id_rate",
+      "split": "test",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "text_outlier_rate",
+      "split": "test",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": false
+    },
+    {
+      "check": "missing_image_rate",
+      "split": "test",
+      "value": 0.0,
+      "threshold": 0.01,
+      "passed": true,
+      "critical": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source": "Hateful Memes (Meta AI, Kaggle)",
+  "splits": {
+    "train": {
+      "rows_source": 8500,
+      "rows_ingested": 8500,
+      "columns": [
+        "id",
+        "img",
+        "label",
+        "text"
+      ]
+    },
+    "dev": {
+      "rows_source": 500,
+      "rows_ingested": 500,
+      "columns": [
+        "id",
+        "img",
+        "label",
+        "text"
+      ]
+    },
+    "test": {
+      "rows_source": 1000,
+      "rows_ingested": 1000,
+      "columns": [
+        "id",
+        "img",
+        "text"
+      ]
+    }
+  }
+}

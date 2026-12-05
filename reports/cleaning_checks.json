@@ -1,0 +1,53 @@
+{
+  "stage": "cleaning",
+  "checks": [
+    {
+      "check": "reject_rate",
+      "split": "train",
+      "value": 0.0,
+      "threshold": 0.05,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "rows_after_cleaning",
+      "split": "train",
+      "value": 8500,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "reject_rate",
+      "split": "dev",
+      "value": 0.0,
+      "threshold": 0.05,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "rows_after_cleaning",
+      "split": "dev",
+      "value": 500,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "reject_rate",
+      "split": "test",
+      "value": 0.0,
+      "threshold": 0.05,
+      "passed": true,
+      "critical": true
+    },
+    {
+      "check": "rows_after_cleaning",
+      "split": "test",
+      "value": 1000,
+      "threshold": 1,
+      "passed": true,
+      "critical": true
+    }
+  ]
+}

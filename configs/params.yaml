@@ -1,0 +1,38 @@
+# Configuration du pipeline : aucun chemin ni seuil n'est code en dur dans src/.
+seed: 42
+
+paths:
+  raw_dir: data/raw/hateful_memes
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: reports
+  logs_dir: logs
+
+data:
+  splits: [train, dev, test]
+  labeled_splits: [train, dev]   # test n'a pas de label
+  sample_size: null              # ex. 50 : seulement 50 lignes par split (pour la CI)
+
+alignment:
+  drop_incomplete: true
+
+text:
+  max_chars: 500                 # au-dela, texte considere aberrant
+
+
+image:
+  min_side: 32                   # taille minimale (px) du plus petit cote
+
+quality:
+  max_missing_text_rate: 0.01
+  max_duplicate_rate: 0.01
+  max_text_outlier_rate: 0.01
+  max_missing_image_rate: 0.01
+  max_reject_rate: 0.05
+  min_rows_per_split: 1
+  min_modality_complete_rate: 1.0
+
+model_input:                     # pour dataset.py (etape modele)
+  image_size: 224
+  max_text_len: 64
+  text_model: bert-base-uncased
