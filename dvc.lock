@@ -399,8 +399,8 @@ stages:
       size: 3906
     - path: src/reporting/datacard.py
       hash: md5
-      md5: bd208144321d0d8956ec360cdf7d9f1f
-      size: 4706
+      md5: 15e895a6e70c8849fc8eedd1abf07ba8
+      size: 4721
     - path: src/utils.py
       hash: md5
       md5: 9341e82cc6dd40b676c62560aadc1188

@@ -24,8 +24,8 @@ def _license_excerpt(path, n_lines=3):
     path = Path(path)
     if not path.exists():
         return f"Fichier de licence introuvable ({path}). A completer."
-    lines = [l.strip() for l in path.read_text(encoding="utf-8", errors="ignore").splitlines() if l.strip()]
-    return "\n".join(f"> {l}" for l in lines[:n_lines])
+    lines = [line.strip() for line in path.read_text(encoding="utf-8", errors="ignore").splitlines() if line.strip()]
+    return "\n".join(f"> {line}" for line in lines[:n_lines])
 
 
 def _check_summary(report):

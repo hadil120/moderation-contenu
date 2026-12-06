@@ -6,3 +6,5 @@ data/raw/images/
 __pycache__/
 logs/
 best_model.pt
+
+ci_tmp/

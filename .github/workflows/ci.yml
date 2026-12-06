@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Installation
+        run: pip install -r requirements-ci.txt
+      - name: Lint
+        run: ruff check src tests
+      - name: Tests
+        run: python -m pytest -v
+      - name: Pipeline sur echantillon
+        run: |
+          python tests/make_sample.py ci_tmp
+          python -m src.run_pipeline --config ci_tmp/params.yaml --sample 50

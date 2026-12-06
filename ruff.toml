@@ -1,0 +1,4 @@
+extend-exclude = ["src/ingestion/reddit_collect.py"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
