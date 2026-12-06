@@ -36,3 +36,16 @@ model_input:                     # pour dataset.py (etape modele)
   image_size: 224
   max_text_len: 64
   text_model: bert-base-uncased
+
+
+datacard:                              # texte descriptif de la fiche de donnees (reports/data_card.md)
+  name: Hateful Memes (version preparee)
+  origin: "Meta AI (Facebook), Kiela et al., The Hateful Memes Challenge, NeurIPS 2020 (copie Kaggle)"
+  source_url: https://www.kaggle.com/datasets/parthplc/facebook-hateful-meme-dataset
+  license_file: data/raw/hateful_memes/LICENSE.txt
+  language: anglais
+  known_biases:
+    - "Dataset construit pour forcer l'usage des deux modalites : des contre-exemples benins partagent le texte ou l'image d'un meme haineux, donc le texte seul ou l'image seule est trompeur."
+    - "Textes en anglais uniquement : aucune garantie sur d'autres langues."
+    - "Les labels reflettent la definition du contenu haineux des annotateurs du dataset."
+    - "Contenu offensant reel : a manipuler avec precaution et a ne pas redistribuer."

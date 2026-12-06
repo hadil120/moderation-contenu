@@ -10,6 +10,7 @@ import sys
 from src.alignment import align
 from src.ingestion import hateful_memes
 from src.preprocessing import clean
+from src.reporting import datacard, stats
 from src.utils import QualityError, get_logger, load_params
 from src.validation import checks
 
@@ -20,6 +21,8 @@ STAGES = {
     "clean": clean.run,
     "align": align.run,
     "validate_processed": checks.validate_processed,
+    "stats": stats.run,
+    "datacard": datacard.run,
 }
 
 
