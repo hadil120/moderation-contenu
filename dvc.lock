@@ -1,0 +1,449 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.run_pipeline --stage ingest
+    deps:
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: src/ingestion/hateful_memes.py
+      hash: md5
+      md5: 605fb8bbc2e43598004b98bc63713782
+      size: 1476
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    params:
+      configs/params.yaml:
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+    outs:
+    - path: data/interim/dev_raw.csv
+      hash: md5
+      md5: c9766b34ecd04e2abc116209b6aa39a3
+      size: 39323
+    - path: data/interim/test_raw.csv
+      hash: md5
+      md5: 004882918332e66cb45e6549ec952eb0
+      size: 77798
+    - path: data/interim/train_raw.csv
+      hash: md5
+      md5: b4b81603a1d69adfc38ce1b80f5d5003
+      size: 734973
+    - path: reports/ingestion.json
+      hash: md5
+      md5: 753de129f4a329673dc178cf6d52c400
+      size: 576
+  validate_raw:
+    cmd: python -m src.run_pipeline --stage validate_raw
+    deps:
+    - path: data/interim/dev_raw.csv
+      hash: md5
+      md5: c9766b34ecd04e2abc116209b6aa39a3
+      size: 39323
+    - path: data/interim/test_raw.csv
+      hash: md5
+      md5: 004882918332e66cb45e6549ec952eb0
+      size: 77798
+    - path: data/interim/train_raw.csv
+      hash: md5
+      md5: b4b81603a1d69adfc38ce1b80f5d5003
+      size: 734973
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    - path: src/validation/checks.py
+      hash: md5
+      md5: f614a37ff764c082d054a46bc6600075
+      size: 6715
+    params:
+      configs/params.yaml:
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+        quality:
+          max_missing_text_rate: 0.01
+          max_duplicate_rate: 0.01
+          max_text_outlier_rate: 0.01
+          max_missing_image_rate: 0.01
+          max_reject_rate: 0.05
+          min_rows_per_split: 1
+          min_modality_complete_rate: 1.0
+        text:
+          max_chars: 500
+    outs:
+    - path: reports/validation_raw.json
+      hash: md5
+      md5: e2313a3c983b64b075f9d470eb485a82
+      size: 3906
+  clean:
+    cmd: python -m src.run_pipeline --stage clean
+    deps:
+    - path: data/interim/dev_raw.csv
+      hash: md5
+      md5: c9766b34ecd04e2abc116209b6aa39a3
+      size: 39323
+    - path: data/interim/test_raw.csv
+      hash: md5
+      md5: 004882918332e66cb45e6549ec952eb0
+      size: 77798
+    - path: data/interim/train_raw.csv
+      hash: md5
+      md5: b4b81603a1d69adfc38ce1b80f5d5003
+      size: 734973
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: reports/validation_raw.json
+      hash: md5
+      md5: e2313a3c983b64b075f9d470eb485a82
+      size: 3906
+    - path: src/preprocessing/clean.py
+      hash: md5
+      md5: ad43a3ef118c4ad6cfffda28f0317d8e
+      size: 3567
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    params:
+      configs/params.yaml:
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        image:
+          min_side: 32
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+        quality:
+          max_missing_text_rate: 0.01
+          max_duplicate_rate: 0.01
+          max_text_outlier_rate: 0.01
+          max_missing_image_rate: 0.01
+          max_reject_rate: 0.05
+          min_rows_per_split: 1
+          min_modality_complete_rate: 1.0
+    outs:
+    - path: data/interim/dev_clean.csv
+      hash: md5
+      md5: b9d7f2e208ced56721407bfd3d906b0b
+      size: 43335
+    - path: data/interim/test_clean.csv
+      hash: md5
+      md5: 711fae31958a01add1ddb048364dc09f
+      size: 85800
+    - path: data/interim/train_clean.csv
+      hash: md5
+      md5: 67aa3228c0ee6608f453923260dde678
+      size: 802932
+    - path: reports/cleaning.json
+      hash: md5
+      md5: 80ec3bb405eb1411f5d17b675b225456
+      size: 538
+    - path: reports/cleaning_checks.json
+      hash: md5
+      md5: 9a31a33fdd367107e68a75199d88c748
+      size: 1048
+  align:
+    cmd: python -m src.run_pipeline --stage align
+    deps:
+    - path: data/interim/dev_clean.csv
+      hash: md5
+      md5: b9d7f2e208ced56721407bfd3d906b0b
+      size: 43335
+    - path: data/interim/test_clean.csv
+      hash: md5
+      md5: 711fae31958a01add1ddb048364dc09f
+      size: 85800
+    - path: data/interim/train_clean.csv
+      hash: md5
+      md5: 67aa3228c0ee6608f453923260dde678
+      size: 802932
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: src/alignment/align.py
+      hash: md5
+      md5: c2eed969815387944f04c54644b33b4c
+      size: 2108
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    params:
+      configs/params.yaml:
+        alignment:
+          drop_incomplete: true
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+    outs:
+    - path: data/processed/dev.csv
+      hash: md5
+      md5: fba98086d8006f87d2425e7c8e802abf
+      size: 59859
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f6ee84514579bc9cf4ceccc88405f9d0
+      size: 118824
+    - path: data/processed/train.csv
+      hash: md5
+      md5: cc5494e6cadade9f07527d0950a583e6
+      size: 1083456
+    - path: reports/alignment.json
+      hash: md5
+      md5: 3cb820ad440ae6633844e72058f24ea5
+      size: 346
+  validate_processed:
+    cmd: python -m src.run_pipeline --stage validate_processed
+    deps:
+    - path: data/processed/dev.csv
+      hash: md5
+      md5: fba98086d8006f87d2425e7c8e802abf
+      size: 59859
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f6ee84514579bc9cf4ceccc88405f9d0
+      size: 118824
+    - path: data/processed/train.csv
+      hash: md5
+      md5: cc5494e6cadade9f07527d0950a583e6
+      size: 1083456
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    - path: src/validation/checks.py
+      hash: md5
+      md5: f614a37ff764c082d054a46bc6600075
+      size: 6715
+    params:
+      configs/params.yaml:
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        image:
+          min_side: 32
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+        quality:
+          max_missing_text_rate: 0.01
+          max_duplicate_rate: 0.01
+          max_text_outlier_rate: 0.01
+          max_missing_image_rate: 0.01
+          max_reject_rate: 0.05
+          min_rows_per_split: 1
+          min_modality_complete_rate: 1.0
+        text:
+          max_chars: 500
+    outs:
+    - path: reports/validation_processed.json
+      hash: md5
+      md5: ebca2bbf043e91e6e5c00d52c0b187cc
+      size: 4872
+  stats:
+    cmd: python -m src.run_pipeline --stage stats
+    deps:
+    - path: data/processed/dev.csv
+      hash: md5
+      md5: fba98086d8006f87d2425e7c8e802abf
+      size: 59859
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f6ee84514579bc9cf4ceccc88405f9d0
+      size: 118824
+    - path: data/processed/train.csv
+      hash: md5
+      md5: cc5494e6cadade9f07527d0950a583e6
+      size: 1083456
+    - path: reports/cleaning.json
+      hash: md5
+      md5: 80ec3bb405eb1411f5d17b675b225456
+      size: 538
+    - path: reports/ingestion.json
+      hash: md5
+      md5: 753de129f4a329673dc178cf6d52c400
+      size: 576
+    - path: reports/validation_processed.json
+      hash: md5
+      md5: ebca2bbf043e91e6e5c00d52c0b187cc
+      size: 4872
+    - path: src/reporting/stats.py
+      hash: md5
+      md5: 4c9cfc41ec2a0c77d972e858db388b79
+      size: 2418
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    params:
+      configs/params.yaml:
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+    outs:
+    - path: reports/stats.json
+      hash: md5
+      md5: e20146b8cfb1e3812df0e69623b72f5d
+      size: 2020
+  datacard:
+    cmd: python -m src.run_pipeline --stage datacard
+    deps:
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: reports/cleaning.json
+      hash: md5
+      md5: 80ec3bb405eb1411f5d17b675b225456
+      size: 538
+    - path: reports/stats.json
+      hash: md5
+      md5: e20146b8cfb1e3812df0e69623b72f5d
+      size: 2020
+    - path: reports/validation_processed.json
+      hash: md5
+      md5: ebca2bbf043e91e6e5c00d52c0b187cc
+      size: 4872
+    - path: reports/validation_raw.json
+      hash: md5
+      md5: e2313a3c983b64b075f9d470eb485a82
+      size: 3906
+    - path: src/reporting/datacard.py
+      hash: md5
+      md5: bd208144321d0d8956ec360cdf7d9f1f
+      size: 4706
+    - path: src/utils.py
+      hash: md5
+      md5: 9341e82cc6dd40b676c62560aadc1188
+      size: 2536
+    params:
+      configs/params.yaml:
+        alignment:
+          drop_incomplete: true
+        data:
+          splits:
+          - train
+          - dev
+          - test
+          labeled_splits:
+          - train
+          - dev
+          sample_size:
+        datacard:
+          name: Hateful Memes (version preparee)
+          origin: Meta AI (Facebook), Kiela et al., The Hateful Memes Challenge,
+            NeurIPS 2020 (copie Kaggle)
+          source_url: 
+            https://www.kaggle.com/datasets/parthplc/facebook-hateful-meme-dataset
+          license_file: data/raw/hateful_memes/LICENSE.txt
+          language: anglais
+          known_biases:
+          - "Dataset construit pour forcer l'usage des deux modalites : des contre-exemples
+            benins partagent le texte ou l'image d'un meme haineux, donc le texte
+            seul ou l'image seule est trompeur."
+          - "Textes en anglais uniquement : aucune garantie sur d'autres langues."
+          - Les labels reflettent la definition du contenu haineux des 
+            annotateurs du dataset.
+          - 'Contenu offensant reel : a manipuler avec precaution et a ne pas redistribuer.'
+        image:
+          min_side: 32
+        paths:
+          raw_dir: data/raw/hateful_memes
+          interim_dir: data/interim
+          processed_dir: data/processed
+          reports_dir: reports
+          logs_dir: logs
+    outs:
+    - path: reports/data_card.md
+      hash: md5
+      md5: 404fc8cadb304db2f1d81b1e55473a47
+      size: 3248

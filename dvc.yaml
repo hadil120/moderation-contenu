@@ -1,0 +1,142 @@
+stages:
+  ingest:
+    cmd: python -m src.run_pipeline --stage ingest
+    deps:
+      - src/ingestion/hateful_memes.py
+      - src/utils.py
+      - data/raw/hateful_memes
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+    outs:
+      - data/interim/train_raw.csv
+      - data/interim/dev_raw.csv
+      - data/interim/test_raw.csv
+      - reports/ingestion.json:
+          cache: false
+
+  validate_raw:
+    cmd: python -m src.run_pipeline --stage validate_raw
+    deps:
+      - src/validation/checks.py
+      - src/utils.py
+      - data/raw/hateful_memes
+      - data/interim/train_raw.csv
+      - data/interim/dev_raw.csv
+      - data/interim/test_raw.csv
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+          - text
+          - quality
+    outs:
+      - reports/validation_raw.json:
+          cache: false
+
+  clean:
+    cmd: python -m src.run_pipeline --stage clean
+    deps:
+      - src/preprocessing/clean.py
+      - src/utils.py
+      - data/raw/hateful_memes
+      - data/interim/train_raw.csv
+      - data/interim/dev_raw.csv
+      - data/interim/test_raw.csv
+      - reports/validation_raw.json
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+          - image
+          - quality
+    outs:
+      - data/interim/train_clean.csv
+      - data/interim/dev_clean.csv
+      - data/interim/test_clean.csv
+      - reports/cleaning.json:
+          cache: false
+      - reports/cleaning_checks.json:
+          cache: false
+
+  align:
+    cmd: python -m src.run_pipeline --stage align
+    deps:
+      - src/alignment/align.py
+      - src/utils.py
+      - data/raw/hateful_memes
+      - data/interim/train_clean.csv
+      - data/interim/dev_clean.csv
+      - data/interim/test_clean.csv
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+          - alignment
+    outs:
+      - data/processed/train.csv
+      - data/processed/dev.csv
+      - data/processed/test.csv
+      - reports/alignment.json:
+          cache: false
+
+  validate_processed:
+    cmd: python -m src.run_pipeline --stage validate_processed
+    deps:
+      - src/validation/checks.py
+      - src/utils.py
+      - data/raw/hateful_memes
+      - data/processed/train.csv
+      - data/processed/dev.csv
+      - data/processed/test.csv
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+          - text
+          - image
+          - quality
+    outs:
+      - reports/validation_processed.json:
+          cache: false
+
+  stats:
+    cmd: python -m src.run_pipeline --stage stats
+    deps:
+      - src/reporting/stats.py
+      - src/utils.py
+      - data/processed/train.csv
+      - data/processed/dev.csv
+      - data/processed/test.csv
+      - reports/ingestion.json
+      - reports/cleaning.json
+      - reports/validation_processed.json
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+    outs:
+      - reports/stats.json:
+          cache: false
+
+  datacard:
+    cmd: python -m src.run_pipeline --stage datacard
+    deps:
+      - src/reporting/datacard.py
+      - src/utils.py
+      - data/raw/hateful_memes
+      - reports/stats.json
+      - reports/cleaning.json
+      - reports/validation_raw.json
+      - reports/validation_processed.json
+    params:
+      - configs/params.yaml:
+          - paths
+          - data
+          - image
+          - alignment
+          - datacard
+    outs:
+      - reports/data_card.md:
+          cache: false
