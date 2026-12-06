@@ -1,0 +1,6 @@
+outs:
+- md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+  size: 3605306764
+  nfiles: 10005
+  hash: md5
+  path: hateful_memes
