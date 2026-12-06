@@ -2,3 +2,5 @@
     remote = storage
 ['remote "storage"']
     url = C:\Users\hadil\dvc-storage
+['remote "gdrive"']
+    url = gdrive://1oZuI3fOlBT3xyH8LGJVa_qtXR0z-9Wum
