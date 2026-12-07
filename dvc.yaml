@@ -109,6 +109,7 @@ stages:
       - data/processed/train.csv
       - data/processed/dev.csv
       - data/processed/test.csv
+      - reports/validation_processed.json
       - reports/ingestion.json
       - reports/cleaning.json
       - reports/validation_processed.json
@@ -140,3 +141,29 @@ stages:
     outs:
       - reports/data_card.md:
           cache: false
+
+  train:
+    cmd: python -m src.fusion.train
+    deps:
+      - src/fusion/dataset.py
+      - src/fusion/models.py
+      - src/fusion/train.py
+      - src/utils.py
+      - data/processed/train.csv
+      - data/processed/dev.csv
+      - data/processed/test.csv
+    params:
+      - configs/params.yaml:
+          - paths
+          - model_input
+          - model
+          - train
+    outs:
+      - models
+      - reports/test_predictions.csv:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/training_history.csv

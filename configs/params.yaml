@@ -7,6 +7,7 @@ paths:
   processed_dir: data/processed
   reports_dir: reports
   logs_dir: logs
+  models_dir: models
 
 data:
   splits: [train, dev, test]
@@ -36,6 +37,34 @@ model_input:                     # pour dataset.py (etape modele)
   image_size: 224
   max_text_len: 64
   text_model: bert-base-uncased
+  text_tokenizer: bert-base-uncased
+
+model:
+  image_encoder: resnet18
+  text_encoder: bert-base-uncased
+  image_pretrained: true
+  freeze_encoders: true
+  dim: 128
+  attention_heads: 4
+  dropout: 0.1
+  modality_dropout: 0.1
+
+train:
+  seeds: [42, 43, 44]
+  epochs: 5
+  batch_size: 16
+  learning_rate: 0.001
+  encoder_lr: 0.00001
+  weight_decay: 0.01
+  early_stopping_patience: 2
+  scheduler_patience: 1
+  gradient_clip: 1.0
+  num_workers: 0
+  max_train_samples: null
+  max_eval_samples: null
+  mlflow_tracking_uri: sqlite:///mlflow.db
+  mlflow_experiment: hateful-memes-task4
+  author: binome
 
 
 datacard:                              # texte descriptif de la fiche de donnees (reports/data_card.md)

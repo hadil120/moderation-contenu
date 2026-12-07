@@ -22,7 +22,7 @@ reports/                rapports generes (stats.json, data_card.md, validations)
 ```powershell
 python -m venv venv
 venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-models.txt
 ```
 
 ## Recuperer les donnees
@@ -71,3 +71,37 @@ streamlit run src/app.py
 
 Ajout, modification et suppression d'entrees (image, texte, image + texte) et export.
 Cet export n'est pas encore branche sur le pipeline.
+
+## Entrainement multimodal (Tache 4)
+
+Apres `dvc pull`, une commande reconstruit les donnees si necessaire, entraine les
+baselines image et texte, la concatenation simple et la fusion par cross-attention,
+puis enregistre les metriques et les modeles :
+
+```powershell
+dvc repro train
+```
+
+Les checkpoints sont selectionnes sur `dev` avec arret anticipe. La configuration
+des modeles, les graines et les hyperparametres sont dans `configs/params.yaml`.
+Chaque execution est suivie dans MLflow avec le commit Git et le hash de `dvc.lock` :
+
+```powershell
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+Les metriques agregees sont ecrites dans `reports/metrics.json`; les courbes par
+epoque dans `reports/training_history.csv`. Les predictions du split `test` sont
+exportees dans `reports/test_predictions.csv`.
+
+Le split `test` fourni par ce depot est sans labels (voir `reports/data_card.md`),
+donc aucune metrique de test n'est inventee : les choix de modele se font sur
+`dev`, et l'evaluation chiffree du test attend une version etiquetee autorisee.
+Le smoke test CI utilise uniquement des donnees synthetiques et des encodeurs
+legers, sans telechargement de poids preentraine :
+
+```powershell
+python tests/make_sample.py ci_tmp
+python -m src.run_pipeline --config ci_tmp/params.yaml --sample 50
+python -m src.fusion.train --config ci_tmp/params.yaml --smoke
+```

@@ -19,3 +19,5 @@ jobs:
         run: |
           python tests/make_sample.py ci_tmp
           python -m src.run_pipeline --config ci_tmp/params.yaml --sample 50
+      - name: Entrainement de fumee (CPU, 1 epoque)
+        run: python -m src.fusion.train --config ci_tmp/params.yaml --smoke

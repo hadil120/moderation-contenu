@@ -6,5 +6,10 @@ data/raw/images/
 __pycache__/
 logs/
 best_model.pt
+mlruns/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlartifacts/
 
 ci_tmp/
