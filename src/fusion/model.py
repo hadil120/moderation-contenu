@@ -76,7 +76,8 @@ def fusion_loss(out: dict, y: torch.Tensor, pos_weight: float = 5450 / 3050, lam
     """L = l(y, yhat) + lam * [l(y, yhat_i) + l(y, yhat_t)], BCE ponderee sur la classe haineuse."""
     y = y.float()
     pw = torch.tensor(pos_weight, device=y.device)
-    bce = lambda logit: F.binary_cross_entropy_with_logits(logit, y, pos_weight=pw)
+    def bce(logit):
+        return F.binary_cross_entropy_with_logits(logit, y, pos_weight=pw)
     loss = bce(out["logit"])
     if lam > 0:
         loss = loss + lam * (bce(out["logit_img"]) + bce(out["logit_txt"]))
