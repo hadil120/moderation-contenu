@@ -305,6 +305,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
         quality:
           max_missing_text_rate: 0.01
           max_duplicate_rate: 0.01
@@ -347,6 +348,10 @@ stages:
       hash: md5
       md5: ebca2bbf043e91e6e5c00d52c0b187cc
       size: 4872
+    - path: reports/validation_processed.json
+      hash: md5
+      md5: ebca2bbf043e91e6e5c00d52c0b187cc
+      size: 4872
     - path: src/reporting/stats.py
       hash: md5
       md5: 4c9cfc41ec2a0c77d972e858db388b79
@@ -372,6 +377,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
     outs:
     - path: reports/stats.json
       hash: md5
@@ -446,6 +452,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
     outs:
     - path: reports/data_card.md
       hash: md5
@@ -486,3 +493,150 @@ stages:
       md5: e2c44c20f4fbe30e13f69b3c7fca3637.dir
       size: 41104440
       nfiles: 3
+  split_validation:
+    cmd: python -m src.fusion.split
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: cc5494e6cadade9f07527d0950a583e6
+      size: 1083456
+    - path: src/fusion/split.py
+      hash: md5
+      md5: 618c51e2617de8becd226aeef1301f5a
+      size: 1097
+    params:
+      configs/params.yaml:
+        split_validation:
+          fraction: 0.1
+          seed: 42
+    outs:
+    - path: data/processed/train_fit.csv
+      hash: md5
+      md5: bf195b2bc08e0e1ada984d14057751a4
+      size: 975723
+    - path: data/processed/val.csv
+      hash: md5
+      md5: ec783e2ee32c2a7a10f01832faaa3dd1
+      size: 107789
+  train:
+    cmd: python -m src.fusion.train_clip
+    deps:
+    - path: data/features
+      hash: md5
+      md5: e2c44c20f4fbe30e13f69b3c7fca3637.dir
+      size: 41104440
+      nfiles: 3
+    - path: data/processed/train_fit.csv
+      hash: md5
+      md5: bf195b2bc08e0e1ada984d14057751a4
+      size: 975723
+    - path: data/processed/val.csv
+      hash: md5
+      md5: ec783e2ee32c2a7a10f01832faaa3dd1
+      size: 107789
+    - path: src/fusion/clip_models.py
+      hash: md5
+      md5: 766b786323d35e7f6686595ae3c910b5
+      size: 2393
+    - path: src/fusion/model.py
+      hash: md5
+      md5: 6839e47604e97a5ec7927066f4b62bcb
+      size: 4116
+    - path: src/fusion/train.py
+      hash: md5
+      md5: 7442c3c7f48cc6bb3ccec44c3cf1ba65
+      size: 21426
+    - path: src/fusion/train_clip.py
+      hash: md5
+      md5: 9fa2b31e2d12db4dad88855a655b1bdd
+      size: 8773
+    params:
+      configs/params.yaml:
+        clip_train:
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 30
+          batch_size: 64
+          learning_rate: 0.0001
+          weight_decay: 0.01
+          early_stopping_patience: 5
+          scheduler_patience: 2
+          gradient_clip: 1.0
+          hidden: 256
+          dropout: 0.1
+          modality_dropout: 0.1
+          lambda_aux: 0.2
+          mlflow_tracking_uri: sqlite:///mlflow.db
+          mlflow_experiment: hateful-memes-task4
+          author: binome
+    outs:
+    - path: models
+      hash: md5
+      md5: c66b72e4925d44f2cd5393420f021a4d.dir
+      size: 26901981
+      nfiles: 13
+    - path: reports/training_history.csv
+      hash: md5
+      md5: 5416c85855d197632d7c3b3b0670557f
+      size: 22125
+  evaluate:
+    cmd: python -m src.fusion.evaluate
+    deps:
+    - path: data/features
+      hash: md5
+      md5: e2c44c20f4fbe30e13f69b3c7fca3637.dir
+      size: 41104440
+      nfiles: 3
+    - path: models
+      hash: md5
+      md5: c66b72e4925d44f2cd5393420f021a4d.dir
+      size: 26901981
+      nfiles: 13
+    - path: src/fusion/clip_models.py
+      hash: md5
+      md5: 766b786323d35e7f6686595ae3c910b5
+      size: 2393
+    - path: src/fusion/evaluate.py
+      hash: md5
+      md5: c4e804507afce82d552e8bc8378aa0e2
+      size: 5785
+    - path: src/fusion/train_clip.py
+      hash: md5
+      md5: 9fa2b31e2d12db4dad88855a655b1bdd
+      size: 8773
+    params:
+      configs/params.yaml:
+        clip_train:
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 30
+          batch_size: 64
+          learning_rate: 0.0001
+          weight_decay: 0.01
+          early_stopping_patience: 5
+          scheduler_patience: 2
+          gradient_clip: 1.0
+          hidden: 256
+          dropout: 0.1
+          modality_dropout: 0.1
+          lambda_aux: 0.2
+          mlflow_tracking_uri: sqlite:///mlflow.db
+          mlflow_experiment: hateful-memes-task4
+          author: binome
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 1399f0b3e3001216ca64be071b1c068a
+      size: 11667
+    - path: reports/results_table.md
+      hash: md5
+      md5: ef4438afbc0e775735282030588bb129
+      size: 728
+    - path: reports/test_predictions.csv
+      hash: md5
+      md5: f8a3ab2f3efa99fb02af709d0f301054
+      size: 422584
