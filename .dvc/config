@@ -1,5 +1,5 @@
 [core]
-    remote = storage
+    remote = gdrive
 ['remote "storage"']
     url = C:\Users\hadil\dvc-storage
 ['remote "gdrive"']
