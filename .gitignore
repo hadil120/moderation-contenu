@@ -13,3 +13,4 @@ mlflow.db-wal
 mlartifacts/
 
 ci_tmp/
+/models

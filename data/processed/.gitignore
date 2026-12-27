@@ -1,3 +1,5 @@
 /train.csv
 /dev.csv
 /test.csv
+/train_fit.csv
+/val.csv

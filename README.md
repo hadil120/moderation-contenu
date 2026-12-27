@@ -27,17 +27,16 @@ pip install -r requirements.txt -r requirements-models.txt
 
 ## Recuperer les donnees
 
-Les donnees (images, CSV) ne sont pas dans Git : elles sont versionnees avec DVC.
-`data/raw/hateful_memes.dvc` identifie la version exacte des donnees brutes.
+Les donnees sont versionnees avec DVC (remote par defaut : `gdrive`). Demander au binome
+l'acces au dossier et les identifiants OAuth, puis :
 
 ```powershell
-dvc remote modify storage url <ADRESSE_DU_STOCKAGE_PARTAGE>
+dvc remote modify --local gdrive gdrive_client_id "<ID>"
+dvc remote modify --local gdrive gdrive_client_secret "<SECRET>"
 dvc pull
 ```
 
-Remplacer `<ADRESSE_DU_STOCKAGE_PARTAGE>` par l'adresse du stockage distant du binome
-(dossier partage, Google Drive, S3...). Le dataset d'origine est aussi sur Kaggle
-(voir `reports/data_card.md` pour la source et la licence).
+Ne jamais committer `.dvc/config.local`.
 
 ## Executer le pipeline
 
@@ -74,34 +73,17 @@ Cet export n'est pas encore branche sur le pipeline.
 
 ## Entrainement multimodal (Tache 4)
 
-Apres `dvc pull`, une commande reconstruit les donnees si necessaire, entraine les
-baselines image et texte, la concatenation simple et la fusion par cross-attention,
-puis enregistre les metriques et les modeles :
-
 ```powershell
-dvc repro train
-```
-
-Les checkpoints sont selectionnes sur `dev` avec arret anticipe. La configuration
-des modeles, les graines et les hyperparametres sont dans `configs/params.yaml`.
-Chaque execution est suivie dans MLflow avec le commit Git et le hash de `dvc.lock` :
-
-```powershell
+dvc repro
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-Les metriques agregees sont ecrites dans `reports/metrics.json`; les courbes par
-epoque dans `reports/training_history.csv`. Les predictions du split `test` sont
-exportees dans `reports/test_predictions.csv`.
+Etapes ajoutees : `split_validation` (10 % du train, stratifie), `features` (CLIP ViT-B/32
+fige), `train` (image seule, texte seul, concatenation, align-fusion ; 3 graines) et
+`evaluate` (dev, masquage d'une modalite, tableau comparatif).
 
-Le split `test` fourni par ce depot est sans labels (voir `reports/data_card.md`),
-donc aucune metrique de test n'est inventee : les choix de modele se font sur
-`dev`, et l'evaluation chiffree du test attend une version etiquetee autorisee.
-Le smoke test CI utilise uniquement des donnees synthetiques et des encodeurs
-legers, sans telechargement de poids preentraine :
+Resultats : `reports/results_table.md`, `reports/metrics.json`, `reports/training_history.csv`.
+Le split `test` est sans labels : seules ses predictions sont exportees.
 
-```powershell
-python tests/make_sample.py ci_tmp
-python -m src.run_pipeline --config ci_tmp/params.yaml --sample 50
-python -m src.fusion.train --config ci_tmp/params.yaml --smoke
-```
+L'ancien entrainement (`python -m src.fusion.train`, ResNet18 + BERT, cross-attention) reste
+disponible mais n'est plus dans le pipeline ; il ecrit dans les memes fichiers de resultats.

@@ -33,6 +33,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
     outs:
     - path: data/interim/dev_raw.csv
       hash: md5
@@ -95,6 +96,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
         quality:
           max_missing_text_rate: 0.01
           max_duplicate_rate: 0.01
@@ -161,6 +163,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
         quality:
           max_missing_text_rate: 0.01
           max_duplicate_rate: 0.01
@@ -237,6 +240,7 @@ stages:
           processed_dir: data/processed
           reports_dir: reports
           logs_dir: logs
+          models_dir: models
     outs:
     - path: data/processed/dev.csv
       hash: md5
@@ -447,3 +451,38 @@ stages:
       hash: md5
       md5: 404fc8cadb304db2f1d81b1e55473a47
       size: 3248
+  features:
+    cmd: python -m src.fusion.features
+    deps:
+    - path: data/processed/dev.csv
+      hash: md5
+      md5: fba98086d8006f87d2425e7c8e802abf
+      size: 59859
+    - path: data/processed/test.csv
+      hash: md5
+      md5: f6ee84514579bc9cf4ceccc88405f9d0
+      size: 118824
+    - path: data/processed/train.csv
+      hash: md5
+      md5: cc5494e6cadade9f07527d0950a583e6
+      size: 1083456
+    - path: data/raw/hateful_memes
+      hash: md5
+      md5: 82f7a65de4d848166375eeb1a33c2aff.dir
+      size: 3605306764
+      nfiles: 10005
+    - path: src/fusion/features.py
+      hash: md5
+      md5: 29814fd1a165b453bab979ab2c9b1ee2
+      size: 3813
+    params:
+      configs/params.yaml:
+        features:
+          encoder: openai/clip-vit-base-patch32
+          batch_size: 32
+    outs:
+    - path: data/features
+      hash: md5
+      md5: e2c44c20f4fbe30e13f69b3c7fca3637.dir
+      size: 41104440
+      nfiles: 3

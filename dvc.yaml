@@ -142,28 +142,67 @@ stages:
       - reports/data_card.md:
           cache: false
 
-  train:
-    cmd: python -m src.fusion.train
+  split_validation:
+    cmd: python -m src.fusion.split
     deps:
-      - src/fusion/dataset.py
-      - src/fusion/models.py
-      - src/fusion/train.py
-      - src/utils.py
+      - src/fusion/split.py
+      - data/processed/train.csv
+    params:
+      - configs/params.yaml:
+          - split_validation
+    outs:
+      - data/processed/train_fit.csv
+      - data/processed/val.csv
+
+  features:
+    cmd: python -m src.fusion.features
+    deps:
+      - src/fusion/features.py
+      - data/raw/hateful_memes
       - data/processed/train.csv
       - data/processed/dev.csv
       - data/processed/test.csv
     params:
       - configs/params.yaml:
-          - paths
-          - model_input
-          - model
-          - train
+          - features
+    outs:
+      - data/features
+
+  train:
+    cmd: python -m src.fusion.train_clip
+    deps:
+      - src/fusion/train_clip.py
+      - src/fusion/clip_models.py
+      - src/fusion/model.py
+      - src/fusion/train.py
+      - data/features
+      - data/processed/train_fit.csv
+      - data/processed/val.csv
+    params:
+      - configs/params.yaml:
+          - clip_train
     outs:
       - models
+    plots:
+      - reports/training_history.csv:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.fusion.evaluate
+    deps:
+      - src/fusion/evaluate.py
+      - src/fusion/train_clip.py
+      - src/fusion/clip_models.py
+      - models
+      - data/features
+    params:
+      - configs/params.yaml:
+          - clip_train
+    outs:
       - reports/test_predictions.csv:
+          cache: false
+      - reports/results_table.md:
           cache: false
     metrics:
       - reports/metrics.json:
           cache: false
-    plots:
-      - reports/training_history.csv
