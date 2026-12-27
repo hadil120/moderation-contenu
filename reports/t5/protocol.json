@@ -1,0 +1,527 @@
+{
+  "evaluation_split": "dev",
+  "n_examples": 500,
+  "n_bootstrap": 2000,
+  "best_unimodal_on_val": "text",
+  "models": {
+    "align": {
+      "auroc_per_seed": [
+        0.693976,
+        0.690112,
+        0.697712
+      ],
+      "auroc_mean": 0.6939333333333333,
+      "auroc_std": 0.0038001796448764802,
+      "auroc_ci95": [
+        0.6513585482723532,
+        0.7369287146066359
+      ],
+      "ensemble": {
+        "confusion_matrix": [
+          [
+            185,
+            65
+          ],
+          [
+            121,
+            129
+          ]
+        ],
+        "per_class": {
+          "non_haineux": {
+            "precision": 0.6045751633986928,
+            "recall": 0.74,
+            "f1": 0.6654676258992807,
+            "support": 250
+          },
+          "haineux": {
+            "precision": 0.6649484536082474,
+            "recall": 0.516,
+            "f1": 0.5810810810810811,
+            "support": 250
+          }
+        },
+        "ece": 0.11599198001871507,
+        "ece_after_platt": 0.1602647574157789,
+        "reliability": [
+          {
+            "bin": 0,
+            "count": 69,
+            "confidence": 0.05173160540668859,
+            "observed": 0.17391304347826086
+          },
+          {
+            "bin": 1,
+            "count": 57,
+            "confidence": 0.14960943153727124,
+            "observed": 0.40350877192982454
+          },
+          {
+            "bin": 2,
+            "count": 58,
+            "confidence": 0.24748067656296427,
+            "observed": 0.39655172413793105
+          },
+          {
+            "bin": 3,
+            "count": 58,
+            "confidence": 0.3476804698678269,
+            "observed": 0.4827586206896552
+          },
+          {
+            "bin": 4,
+            "count": 64,
+            "confidence": 0.44942417127701145,
+            "observed": 0.546875
+          },
+          {
+            "bin": 5,
+            "count": 44,
+            "confidence": 0.5453709120100195,
+            "observed": 0.5227272727272727
+          },
+          {
+            "bin": 6,
+            "count": 46,
+            "confidence": 0.6525067797173625,
+            "observed": 0.6304347826086957
+          },
+          {
+            "bin": 7,
+            "count": 41,
+            "confidence": 0.7517806950623427,
+            "observed": 0.7560975609756098
+          },
+          {
+            "bin": 8,
+            "count": 37,
+            "confidence": 0.8580630265914643,
+            "observed": 0.6486486486486487
+          },
+          {
+            "bin": 9,
+            "count": 26,
+            "confidence": 0.9399517828073256,
+            "observed": 0.8461538461538461
+          }
+        ]
+      }
+    },
+    "concat": {
+      "auroc_per_seed": [
+        0.669968,
+        0.670736,
+        0.684832
+      ],
+      "auroc_mean": 0.6751786666666667,
+      "auroc_std": 0.008368846356179164,
+      "auroc_ci95": [
+        0.6306802732926692,
+        0.7218656818024176
+      ],
+      "ensemble": {
+        "confusion_matrix": [
+          [
+            185,
+            65
+          ],
+          [
+            127,
+            123
+          ]
+        ],
+        "per_class": {
+          "non_haineux": {
+            "precision": 0.592948717948718,
+            "recall": 0.74,
+            "f1": 0.6583629893238435,
+            "support": 250
+          },
+          "haineux": {
+            "precision": 0.6542553191489362,
+            "recall": 0.492,
+            "f1": 0.5616438356164384,
+            "support": 250
+          }
+        },
+        "ece": 0.12946845964342354,
+        "ece_after_platt": 0.1674984341346556,
+        "reliability": [
+          {
+            "bin": 0,
+            "count": 65,
+            "confidence": 0.05218774674412532,
+            "observed": 0.18461538461538463
+          },
+          {
+            "bin": 1,
+            "count": 74,
+            "confidence": 0.1459558775631694,
+            "observed": 0.3783783783783784
+          },
+          {
+            "bin": 2,
+            "count": 54,
+            "confidence": 0.25184300164749596,
+            "observed": 0.42592592592592593
+          },
+          {
+            "bin": 3,
+            "count": 72,
+            "confidence": 0.3527417438863604,
+            "observed": 0.5694444444444444
+          },
+          {
+            "bin": 4,
+            "count": 47,
+            "confidence": 0.4502249478448367,
+            "observed": 0.48936170212765956
+          },
+          {
+            "bin": 5,
+            "count": 51,
+            "confidence": 0.5499460755609998,
+            "observed": 0.5490196078431373
+          },
+          {
+            "bin": 6,
+            "count": 38,
+            "confidence": 0.6420071302798757,
+            "observed": 0.6578947368421053
+          },
+          {
+            "bin": 7,
+            "count": 36,
+            "confidence": 0.7487389202471132,
+            "observed": 0.6666666666666666
+          },
+          {
+            "bin": 8,
+            "count": 51,
+            "confidence": 0.8502241669137492,
+            "observed": 0.7254901960784313
+          },
+          {
+            "bin": 9,
+            "count": 12,
+            "confidence": 0.9264713293976254,
+            "observed": 0.75
+          }
+        ]
+      }
+    },
+    "image": {
+      "auroc_per_seed": [
+        0.640968,
+        0.640536,
+        0.643432
+      ],
+      "auroc_mean": 0.6416453333333333,
+      "auroc_std": 0.0015623025741940513,
+      "auroc_ci95": [
+        0.5903784388755502,
+        0.6914930723201155
+      ],
+      "ensemble": {
+        "confusion_matrix": [
+          [
+            164,
+            86
+          ],
+          [
+            120,
+            130
+          ]
+        ],
+        "per_class": {
+          "non_haineux": {
+            "precision": 0.5774647887323944,
+            "recall": 0.656,
+            "f1": 0.6142322097378277,
+            "support": 250
+          },
+          "haineux": {
+            "precision": 0.6018518518518519,
+            "recall": 0.52,
+            "f1": 0.5579399141630902,
+            "support": 250
+          }
+        },
+        "ece": 0.10152903901040555,
+        "ece_after_platt": 0.15121882959060234,
+        "reliability": [
+          {
+            "bin": 0,
+            "count": 18,
+            "confidence": 0.07668255476488008,
+            "observed": 0.1111111111111111
+          },
+          {
+            "bin": 1,
+            "count": 54,
+            "confidence": 0.15131230909883242,
+            "observed": 0.37037037037037035
+          },
+          {
+            "bin": 2,
+            "count": 50,
+            "confidence": 0.25105213969945905,
+            "observed": 0.26
+          },
+          {
+            "bin": 3,
+            "count": 77,
+            "confidence": 0.3510545548293498,
+            "observed": 0.45454545454545453
+          },
+          {
+            "bin": 4,
+            "count": 85,
+            "confidence": 0.452053831020991,
+            "observed": 0.5882352941176471
+          },
+          {
+            "bin": 5,
+            "count": 88,
+            "confidence": 0.5466599687933922,
+            "observed": 0.5795454545454546
+          },
+          {
+            "bin": 6,
+            "count": 55,
+            "confidence": 0.6550707390814114,
+            "observed": 0.5818181818181818
+          },
+          {
+            "bin": 7,
+            "count": 39,
+            "confidence": 0.7535310071757717,
+            "observed": 0.5128205128205128
+          },
+          {
+            "bin": 8,
+            "count": 29,
+            "confidence": 0.8414861505058991,
+            "observed": 0.7931034482758621
+          },
+          {
+            "bin": 9,
+            "count": 5,
+            "confidence": 0.922086497147878,
+            "observed": 0.8
+          }
+        ]
+      }
+    },
+    "text": {
+      "auroc_per_seed": [
+        0.627208,
+        0.628272,
+        0.631216
+      ],
+      "auroc_mean": 0.6288986666666666,
+      "auroc_std": 0.00207618624726524,
+      "auroc_ci95": [
+        0.5824475308641976,
+        0.6761803660044506
+      ],
+      "ensemble": {
+        "confusion_matrix": [
+          [
+            179,
+            71
+          ],
+          [
+            148,
+            102
+          ]
+        ],
+        "per_class": {
+          "non_haineux": {
+            "precision": 0.5474006116207951,
+            "recall": 0.716,
+            "f1": 0.6204506065857885,
+            "support": 250
+          },
+          "haineux": {
+            "precision": 0.5895953757225434,
+            "recall": 0.408,
+            "f1": 0.4822695035460993,
+            "support": 250
+          }
+        },
+        "ece": 0.13194855732719105,
+        "ece_after_platt": 0.19227060523476452,
+        "reliability": [
+          {
+            "bin": 0,
+            "count": 11,
+            "confidence": 0.0853252774386695,
+            "observed": 0.09090909090909091
+          },
+          {
+            "bin": 1,
+            "count": 80,
+            "confidence": 0.15400478296602765,
+            "observed": 0.3125
+          },
+          {
+            "bin": 2,
+            "count": 79,
+            "confidence": 0.2532351182985909,
+            "observed": 0.4430379746835443
+          },
+          {
+            "bin": 3,
+            "count": 79,
+            "confidence": 0.3455505734506036,
+            "observed": 0.5316455696202531
+          },
+          {
+            "bin": 4,
+            "count": 78,
+            "confidence": 0.4447092592206776,
+            "observed": 0.5769230769230769
+          },
+          {
+            "bin": 5,
+            "count": 56,
+            "confidence": 0.5468589629800548,
+            "observed": 0.5535714285714286
+          },
+          {
+            "bin": 6,
+            "count": 54,
+            "confidence": 0.6502140705232269,
+            "observed": 0.6296296296296297
+          },
+          {
+            "bin": 7,
+            "count": 46,
+            "confidence": 0.7457648666872494,
+            "observed": 0.5652173913043478
+          },
+          {
+            "bin": 8,
+            "count": 15,
+            "confidence": 0.8406254092852274,
+            "observed": 0.6666666666666666
+          },
+          {
+            "bin": 9,
+            "count": 2,
+            "confidence": 0.9113041659196218,
+            "observed": 0.5
+          }
+        ]
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "reference": "align",
+      "baseline": "image",
+      "auroc_diff": 0.052288,
+      "auroc_diff_ci95": [
+        0.016567156434855995,
+        0.08980067705666483
+      ],
+      "mcnemar_ensemble": {
+        "only_a_correct": 69,
+        "only_b_correct": 49,
+        "p_value": 0.07983431282819978
+      },
+      "mcnemar_per_seed_p": [
+        0.018693425409254057,
+        0.07212638623517517,
+        0.0630087826083342
+      ],
+      "wilcoxon_seeds": {
+        "n": 3,
+        "p_value": 0.25
+      }
+    },
+    {
+      "reference": "align",
+      "baseline": "text",
+      "auroc_diff": 0.06503466666666669,
+      "auroc_diff_ci95": [
+        0.030143630865778728,
+        0.10091698511842011
+      ],
+      "mcnemar_ensemble": {
+        "only_a_correct": 73,
+        "only_b_correct": 40,
+        "p_value": 0.0024558111031850413
+      },
+      "mcnemar_per_seed_p": [
+        0.005890172980413253,
+        0.03294666029982694,
+        0.001192497220522465
+      ],
+      "wilcoxon_seeds": {
+        "n": 3,
+        "p_value": 0.25
+      }
+    },
+    {
+      "reference": "align",
+      "baseline": "concat",
+      "auroc_diff": 0.018754666666666586,
+      "auroc_diff_ci95": [
+        0.0024414333610951033,
+        0.036006206241461704
+      ],
+      "mcnemar_ensemble": {
+        "only_a_correct": 27,
+        "only_b_correct": 21,
+        "p_value": 0.4708790136217118
+      },
+      "mcnemar_per_seed_p": [
+        0.03558272445223169,
+        0.2975952082844287,
+        0.1088569644097161
+      ],
+      "wilcoxon_seeds": {
+        "n": 3,
+        "p_value": 0.25
+      }
+    }
+  ],
+  "error_groups": {
+    "classe": {
+      "haineux": {
+        "n": 250,
+        "error_rate": 0.484
+      },
+      "non_haineux": {
+        "n": 250,
+        "error_rate": 0.26
+      }
+    },
+    "unimodaux": {
+      "d'accord": {
+        "n": 327,
+        "error_rate": 0.37003058103975534
+      },
+      "en desaccord": {
+        "n": 173,
+        "error_rate": 0.37572254335260113
+      }
+    },
+    "longueur_texte": {
+      "court": {
+        "n": 167,
+        "error_rate": 0.38323353293413176
+      },
+      "moyen": {
+        "n": 166,
+        "error_rate": 0.42771084337349397
+      },
+      "long": {
+        "n": 167,
+        "error_rate": 0.30538922155688625
+      }
+    }
+  }
+}

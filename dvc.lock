@@ -650,3 +650,76 @@ stages:
       hash: md5
       md5: f8a3ab2f3efa99fb02af709d0f301054
       size: 422584
+  protocol:
+    cmd: python -m src.evaluation.protocol
+    deps:
+    - path: data/features
+      hash: md5
+      md5: e2c44c20f4fbe30e13f69b3c7fca3637.dir
+      size: 41104440
+      nfiles: 3
+    - path: data/processed/dev.csv
+      hash: md5
+      md5: fba98086d8006f87d2425e7c8e802abf
+      size: 59859
+    - path: data/processed/val.csv
+      hash: md5
+      md5: ec783e2ee32c2a7a10f01832faaa3dd1
+      size: 107789
+    - path: models
+      hash: md5
+      md5: 5f3f4d24cffeba423ebbd6bd03d11795.dir
+      size: 26901983
+      nfiles: 13
+    - path: src/evaluation/metrics.py
+      hash: md5
+      md5: b4e87fac92ff0d4dc54cd875662c329b
+      size: 5614
+    - path: src/evaluation/protocol.py
+      hash: md5
+      md5: 78e5370fe3c5a4be4a3bf5242e1ed2cc
+      size: 9801
+    - path: src/fusion/clip_models.py
+      hash: md5
+      md5: 756422cca6abf31e786a46af8ba59992
+      size: 2462
+    - path: src/fusion/model.py
+      hash: md5
+      md5: 6839e47604e97a5ec7927066f4b62bcb
+      size: 4116
+    params:
+      configs/params.yaml:
+        clip_train:
+          variants:
+          - image
+          - text
+          - concat
+          - align
+          seeds:
+          - 42
+          - 43
+          - 44
+          epochs: 30
+          batch_size: 64
+          learning_rate: 0.0001
+          weight_decay: 0.01
+          early_stopping_patience: 5
+          scheduler_patience: 2
+          gradient_clip: 1.0
+          hidden: 256
+          dropout: 0.1
+          modality_dropout: 0.1
+          lambda_aux: 0.2
+          mlflow_tracking_uri: sqlite:///mlflow.db
+          mlflow_experiment: hateful-memes-task4
+          author: Ghofrane Khouili, Hadil Bejaoui
+        evaluation_t5:
+          n_bootstrap: 2000
+          seed: 42
+          calibration_bins: 10
+    outs:
+    - path: reports/t5
+      hash: md5
+      md5: ebb4117dbe36b214b32fe4e55dd48541.dir
+      size: 184163
+      nfiles: 5

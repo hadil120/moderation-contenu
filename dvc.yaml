@@ -206,3 +206,22 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+
+  protocol:
+    cmd: python -m src.evaluation.protocol
+    deps:
+      - src/evaluation/protocol.py
+      - src/evaluation/metrics.py
+      - src/fusion/clip_models.py
+      - src/fusion/model.py
+      - models
+      - data/features
+      - data/processed/dev.csv
+      - data/processed/val.csv
+    params:
+      - configs/params.yaml:
+          - clip_train
+          - evaluation_t5
+    outs:
+      - reports/t5:
+          cache: false

@@ -103,3 +103,8 @@ datacard:                              # texte descriptif de la fiche de donnees
     - "Textes en anglais uniquement : aucune garantie sur d'autres langues."
     - "Les labels reflettent la definition du contenu haineux des annotateurs du dataset."
     - "Contenu offensant reel : a manipuler avec precaution et a ne pas redistribuer."
+
+evaluation_t5:                   # partie A : protocole d'evaluation
+  n_bootstrap: 2000
+  seed: 42
+  calibration_bins: 10

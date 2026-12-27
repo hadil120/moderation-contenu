@@ -25,3 +25,4 @@ jobs:
           python -m src.fusion.features --config ci_tmp/params.yaml --fake
           python -m src.fusion.train_clip --config ci_tmp/params.yaml --smoke
           python -m src.fusion.evaluate --config ci_tmp/params.yaml --smoke
+          python -m src.evaluation.protocol --config ci_tmp/params.yaml
