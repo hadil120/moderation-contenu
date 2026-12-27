@@ -75,6 +75,7 @@ features:
   batch_size: 32
 
 clip_train:                      # protocole T3 : CLIP fige + tetes entrainees
+  variants: [image, text, concat, align]
   seeds: [42, 43, 44]
   epochs: 30
   batch_size: 64
@@ -89,7 +90,7 @@ clip_train:                      # protocole T3 : CLIP fige + tetes entrainees
   lambda_aux: 0.2
   mlflow_tracking_uri: sqlite:///mlflow.db
   mlflow_experiment: hateful-memes-task4
-  author: binome
+  author: Ghofrane Khouili, Hadil Bejaoui
 
 datacard:                              # texte descriptif de la fiche de donnees (reports/data_card.md)
   name: Hateful Memes (version preparee)

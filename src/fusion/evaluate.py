@@ -12,7 +12,7 @@ import mlflow
 import pandas as pd
 import torch
 
-from src.fusion.clip_models import MULTIMODAL, VARIANTS, build
+from src.fusion.clip_models import MULTIMODAL, build
 from src.fusion.train import classification_metrics
 from src.fusion.train_clip import load_split, make_loader, predict, setup_mlflow
 from src.utils import load_params, write_json
@@ -74,7 +74,7 @@ def run(params, smoke=False):
     runs, predictions = [], []
     for info in infos:
         variant = info["variant"]
-        model = build(variant, cfg)
+        model = build(variant, cfg, dim=dev["image"].shape[1])
         model.load_state_dict(
             torch.load(models_dir / info["checkpoint"], map_location="cpu")
         )
@@ -115,7 +115,7 @@ def run(params, smoke=False):
         runs.append(result)
 
     summary = {}
-    for variant in VARIANTS:
+    for variant in dict.fromkeys(r["variant"] for r in runs):
         group = [r for r in runs if r["variant"] == variant]
         summary[variant] = {
             "auroc": spread([r["dev"]["roc_auc"] for r in group]),

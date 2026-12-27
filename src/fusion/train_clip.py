@@ -12,6 +12,7 @@ from pathlib import Path
 import mlflow
 import numpy as np
 import pandas as pd
+import psutil
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
@@ -109,7 +110,7 @@ def train_one(variant, seed, params, cfg):
     val_loader = make_loader(val, int(cfg["batch_size"]))
     positives = float(fit["label"].sum())
     pos_weight = (len(fit["label"]) - positives) / positives
-    model = build(variant, cfg)
+    model = build(variant, cfg, dim=fit["image"].shape[1])
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=float(cfg["learning_rate"]),
@@ -164,6 +165,7 @@ def train_one(variant, seed, params, cfg):
                 "val_auroc": metrics["roc_auc"],
                 "val_macro_f1": metrics["macro_f1"],
                 "epoch_seconds": seconds,
+                "memory_mb": psutil.Process().memory_info().rss / 1e6,
             }
             history.append(row)
             mlflow.log_metrics(
@@ -199,7 +201,7 @@ def run(params, smoke=False):
         cfg.update({"seeds": [42], "epochs": 1})
     setup_mlflow(params, smoke)
     infos, history = [], []
-    for variant in VARIANTS:
+    for variant in cfg.get("variants", list(VARIANTS)):
         for seed in cfg["seeds"]:
             info, rows = train_one(variant, int(seed), params, cfg)
             infos.append(info)
