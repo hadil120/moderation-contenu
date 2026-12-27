@@ -18,7 +18,7 @@
         "std": 0.010078840876216804
       },
       "parameters": 394753,
-      "seconds_per_epoch": 0.44324703125958975,
+      "seconds_per_epoch": 0.4462704956132694,
       "masking": {
         "both": {
           "mean": 0.64164,
@@ -40,7 +40,7 @@
         "std": 0.011973951820825985
       },
       "parameters": 394753,
-      "seconds_per_epoch": 0.41669830220915305,
+      "seconds_per_epoch": 0.3935866148271425,
       "masking": {
         "both": {
           "mean": 0.6288906666666667,
@@ -62,7 +62,7 @@
         "std": 0.008550287776993074
       },
       "parameters": 788993,
-      "seconds_per_epoch": 1.5817876388853875,
+      "seconds_per_epoch": 0.6244598144766489,
       "masking": {
         "both": {
           "mean": 0.6751786666666667,
@@ -92,7 +92,7 @@
         "std": 0.012132805726873456
       },
       "parameters": 658947,
-      "seconds_per_epoch": 1.929790479492229,
+      "seconds_per_epoch": 0.6298322538361669,
       "masking": {
         "both": {
           "mean": 0.6939306666666667,
@@ -113,11 +113,11 @@
     {
       "variant": "image",
       "seed": 42,
-      "run_id": "0419c552f43140e9be4261450bf3daea",
+      "run_id": "bd1e530ffcef4147804259af58b2e559",
       "checkpoint": "image_seed_42.pt",
       "best_val_auroc": 0.7519145736200933,
       "parameters": 394753,
-      "seconds_per_epoch": 0.4441241625099792,
+      "seconds_per_epoch": 0.5279302937633474,
       "masking": {
         "both": 0.640968
       },
@@ -142,11 +142,11 @@
     {
       "variant": "image",
       "seed": 43,
-      "run_id": "402c4912281841478e3bb2c610b4f2a5",
+      "run_id": "0eff478c46c644c58f2d40a302becd4a",
       "checkpoint": "image_seed_43.pt",
       "best_val_auroc": 0.7506000902391337,
       "parameters": 394753,
-      "seconds_per_epoch": 0.4193286500133884,
+      "seconds_per_epoch": 0.4147507055572027,
       "masking": {
         "both": 0.640536
       },
@@ -171,11 +171,11 @@
     {
       "variant": "image",
       "seed": 44,
-      "run_id": "0157ccd0318b4bf493503d9bae154b22",
+      "run_id": "1608645ce8c94a1bbb865d8a5bbc9690",
       "checkpoint": "image_seed_44.pt",
       "best_val_auroc": 0.7517401112949316,
       "parameters": 394753,
-      "seconds_per_epoch": 0.46628828125540167,
+      "seconds_per_epoch": 0.39613048751925817,
       "masking": {
         "both": 0.643416
       },
@@ -200,11 +200,11 @@
     {
       "variant": "text",
       "seed": 42,
-      "run_id": "8c84c6458fb448e2ad60c4d0d9397dbb",
+      "run_id": "a5f670c9f4504d2697c3cc6c6bf3454d",
       "checkpoint": "text_seed_42.pt",
       "best_val_auroc": 0.778348623853211,
       "parameters": 394753,
-      "seconds_per_epoch": 0.4277595399762504,
+      "seconds_per_epoch": 0.38274630000814797,
       "masking": {
         "both": 0.627208
       },
@@ -229,11 +229,11 @@
     {
       "variant": "text",
       "seed": 43,
-      "run_id": "74dc293627bd4ac7ba6ea5d45addae74",
+      "run_id": "0c7a3a2eb1d74ca7be508bad0ece846a",
       "checkpoint": "text_seed_43.pt",
       "best_val_auroc": 0.778808843435103,
       "parameters": 394753,
-      "seconds_per_epoch": 0.4012267555420597,
+      "seconds_per_epoch": 0.4050919666834589,
       "masking": {
         "both": 0.628272
       },
@@ -258,11 +258,11 @@
     {
       "variant": "text",
       "seed": 44,
-      "run_id": "520a2c1d44174c6abb9b0f4add82f3e7",
+      "run_id": "ebfca2fcfbd24e00a4cfd49918a46e33",
       "checkpoint": "text_seed_44.pt",
       "best_val_auroc": 0.7780087231162581,
       "parameters": 394753,
-      "seconds_per_epoch": 0.4211086111091491,
+      "seconds_per_epoch": 0.39292157778982073,
       "masking": {
         "both": 0.631192
       },
@@ -287,11 +287,11 @@
     {
       "variant": "concat",
       "seed": 42,
-      "run_id": "90aee80942ff493a8abfa29e3f57fd1b",
+      "run_id": "72bc170af44046b98492b04e9a24fc8b",
       "checkpoint": "concat_seed_42.pt",
       "best_val_auroc": 0.8186373890810649,
       "parameters": 788993,
-      "seconds_per_epoch": 0.9386209166518206,
+      "seconds_per_epoch": 0.5997373833476255,
       "masking": {
         "both": 0.669968,
         "image_only": 0.625664,
@@ -318,11 +318,11 @@
     {
       "variant": "concat",
       "seed": 43,
-      "run_id": "38168b4e7d4740978fff39802fdded15",
+      "run_id": "356b3fe4d6d240dbb02f1f9f3f782a24",
       "checkpoint": "concat_seed_43.pt",
       "best_val_auroc": 0.8146668671980749,
       "parameters": 788993,
-      "seconds_per_epoch": 2.5906219000009716,
+      "seconds_per_epoch": 0.6215533055365086,
       "masking": {
         "both": 0.670736,
         "image_only": 0.625152,
@@ -349,11 +349,11 @@
     {
       "variant": "concat",
       "seed": 44,
-      "run_id": "bfde11755c2541fdabe7b5926ba1824f",
+      "run_id": "51510adf13474603bf458b26e986e333",
       "checkpoint": "concat_seed_44.pt",
       "best_val_auroc": 0.8204120920439164,
       "parameters": 788993,
-      "seconds_per_epoch": 1.2161201000033708,
+      "seconds_per_epoch": 0.6520887545458126,
       "masking": {
         "both": 0.684832,
         "image_only": 0.629496,
@@ -380,11 +380,11 @@
     {
       "variant": "align",
       "seed": 42,
-      "run_id": "cb4d6fbf8c2b4719acf4aea57ea886e2",
+      "run_id": "18b243eae47142289d10620cd61fc3d3",
       "checkpoint": "align_seed_42.pt",
       "best_val_auroc": 0.827065724169048,
       "parameters": 658947,
-      "seconds_per_epoch": 1.6759298538627962,
+      "seconds_per_epoch": 0.611690538460747,
       "masking": {
         "both": 0.693968,
         "image_only": 0.630528,
@@ -414,11 +414,11 @@
     {
       "variant": "align",
       "seed": 43,
-      "run_id": "2e5833c55981475e90c4b54708bf8cbe",
+      "run_id": "918d13a5ec5b4c269acb5114f7580671",
       "checkpoint": "align_seed_43.pt",
       "best_val_auroc": 0.8290630169950368,
       "parameters": 658947,
-      "seconds_per_epoch": 1.671100030778549,
+      "seconds_per_epoch": 0.6443850769070335,
       "masking": {
         "both": 0.690112,
         "image_only": 0.629312,
@@ -448,11 +448,11 @@
     {
       "variant": "align",
       "seed": 44,
-      "run_id": "7c9bd72a69274c71a77928a2edafad1d",
+      "run_id": "869a1ef0556c41b384282d9423e35eb9",
       "checkpoint": "align_seed_44.pt",
       "best_val_auroc": 0.8266325763272673,
       "parameters": 658947,
-      "seconds_per_epoch": 2.4423415538353415,
+      "seconds_per_epoch": 0.6334211461407204,
       "masking": {
         "both": 0.697712,
         "image_only": 0.617784,

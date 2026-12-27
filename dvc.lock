@@ -548,11 +548,16 @@ stages:
       size: 21426
     - path: src/fusion/train_clip.py
       hash: md5
-      md5: 9fa2b31e2d12db4dad88855a655b1bdd
-      size: 8773
+      md5: ac9b17b53fb2ac2823d53f5e8a3538cc
+      size: 8912
     params:
       configs/params.yaml:
         clip_train:
+          variants:
+          - image
+          - text
+          - concat
+          - align
           seeds:
           - 42
           - 43
@@ -570,17 +575,17 @@ stages:
           lambda_aux: 0.2
           mlflow_tracking_uri: sqlite:///mlflow.db
           mlflow_experiment: hateful-memes-task4
-          author: binome
+          author: Ghofrane Khouili, Hadil Bejaoui
     outs:
     - path: models
       hash: md5
-      md5: c66b72e4925d44f2cd5393420f021a4d.dir
-      size: 26901981
+      md5: 5f3f4d24cffeba423ebbd6bd03d11795.dir
+      size: 26901983
       nfiles: 13
     - path: reports/training_history.csv
       hash: md5
-      md5: 5416c85855d197632d7c3b3b0670557f
-      size: 22125
+      md5: 9c6877cb36a56493616c47c873538a93
+      size: 24035
   evaluate:
     cmd: python -m src.fusion.evaluate
     deps:
@@ -591,8 +596,8 @@ stages:
       nfiles: 3
     - path: models
       hash: md5
-      md5: c66b72e4925d44f2cd5393420f021a4d.dir
-      size: 26901981
+      md5: 5f3f4d24cffeba423ebbd6bd03d11795.dir
+      size: 26901983
       nfiles: 13
     - path: src/fusion/clip_models.py
       hash: md5
@@ -600,15 +605,20 @@ stages:
       size: 2393
     - path: src/fusion/evaluate.py
       hash: md5
-      md5: c4e804507afce82d552e8bc8378aa0e2
-      size: 5785
+      md5: 5b6ab057e726bf8b6748da3aa725e428
+      size: 5835
     - path: src/fusion/train_clip.py
       hash: md5
-      md5: 9fa2b31e2d12db4dad88855a655b1bdd
-      size: 8773
+      md5: ac9b17b53fb2ac2823d53f5e8a3538cc
+      size: 8912
     params:
       configs/params.yaml:
         clip_train:
+          variants:
+          - image
+          - text
+          - concat
+          - align
           seeds:
           - 42
           - 43
@@ -626,15 +636,15 @@ stages:
           lambda_aux: 0.2
           mlflow_tracking_uri: sqlite:///mlflow.db
           mlflow_experiment: hateful-memes-task4
-          author: binome
+          author: Ghofrane Khouili, Hadil Bejaoui
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 1399f0b3e3001216ca64be071b1c068a
-      size: 11667
+      md5: b9e1ee5c4c3a6c7c01f5b2cedf9c9e4b
+      size: 11668
     - path: reports/results_table.md
       hash: md5
-      md5: ef4438afbc0e775735282030588bb129
+      md5: 8b6f554b4be1ca9f66ea25cc03cb5922
       size: 728
     - path: reports/test_predictions.csv
       hash: md5
